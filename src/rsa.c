@@ -112,7 +112,7 @@ void RSA_Decrypt(mpz_t result, const mpz_t c, const public_key *pk,  const priva
     blinding_modulus(pk->N, N_prime, state);
 
     /* Montgomery Ladder */
-    Montgomery_ladder_fault(result, c_masked, d_masked, sk->N);
+    Montgomery_ladder_fault(result, c_masked, d_masked, N_prime);
 
     /* démasque module */
     mpz_mod(result, result, pk->N);
@@ -137,7 +137,7 @@ void RSA_Sign(mpz_t result, const mpz_t m, const public_key *pk, const private_k
     blinding_modulus(pk->N, N_prime, state);
 
     /* Montgomery Ladder */
-    Montgomery_ladder_fault(result, m_masked, d_masked, sk->N);
+    Montgomery_ladder_fault(result, m_masked, d_masked, N_prime);
 
     /* démasque module */
     mpz_mod(result, result, pk->N);
