@@ -27,8 +27,8 @@ LIB_SRC  = $(filter-out src/main.c, $(wildcard src/*.c))
 LIB_OBJ  = $(patsubst src/%.c, $(BUILD)/%.o, $(LIB_SRC))
 
 # Les tests : tous les .c de test/ (un seul d'entre eux contient main)
-TEST_SRC = $(wildcard test/*.c)
-TEST_OBJ = $(patsubst test/%.c, $(BUILD)/test/%.o, $(TEST_SRC))
+TEST_SRC = $(wildcard tests/*.c)
+TEST_OBJ = $(patsubst tests/%.c, $(BUILD)/test/%.o, $(TEST_SRC))
 
 BENCH_ITERS = 30
 
@@ -49,7 +49,7 @@ $(BUILD)/%.o: src/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/test/%.o: test/%.c
+$(BUILD)/test/%.o: tests/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
@@ -57,10 +57,10 @@ test: $(BUILD)/tests
 	./$(BUILD)/tests
 
 bench: $(BUILD)/main
-	./$(BUILD)/main $(BENCH_ITERS) > results.csv
+	./$(BUILD)/main $(BENCH_ITERS) > docs/results.csv
 
 plot:
-	python3 plot_results.py
+	python3 script/plot_results.py
 
 clean:
 	rm -rf $(BUILD)

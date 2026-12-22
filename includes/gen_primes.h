@@ -22,8 +22,4 @@ int gen_big_int_m(gmp_randstate_t state, const mpz_t n, mpz_t result);
 int gen_prime(gmp_randstate_t state, size_t bits, mpz_t result);
 
 
-// genere un certain nombre de premiers et vérifie s'ils sont bien premiers, de la bonne taille, et que le code ne renvoie pas d'erreur
-int test_primes(gmp_randstate_t randstate, int nb_primes, size_t size);
-
-
 #endif // gen_primes_h

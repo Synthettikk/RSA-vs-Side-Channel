@@ -1,3 +1,6 @@
+#ifndef RSA_H
+#define RSA_H
+
 #include "gmp.h"
 
 typedef struct { mpz_t N, e; } public_key;
@@ -24,4 +27,4 @@ void RSA_Sign(mpz_t result, const mpz_t m, const public_key *pk, const private_k
 /* Vérifie avec la pk si le message a bien été signé avec la sk : renvoie 0 ssi OK */
 int RSA_Verif(const mpz_t m, const mpz_t s, const public_key *pk);
 
-int test_rsa(gmp_randstate_t state);
+#endif

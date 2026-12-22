@@ -1,11 +1,6 @@
 // Ici on fera les tests qui verifient si le rsa/gen_primes/etc fonctionne
 
-#include "../includes/gen_primes.h"
-#include "../includes/modular_exp.h"
-#include "../includes/blinding.h"
-#include "../includes/rsa.h"
-#include <string.h>
-#include <stdlib.h>
+#include "tests.h"
 #include <stdio.h>
 
 

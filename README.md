@@ -113,7 +113,7 @@ naïf : on multiplie le temps par un petit facteur constant, surtout à cause de
 
 ### Résultats expérimentaux et conclusion
 
-![Comparaison des temps d'éxécution suivant l'algorithme de déchiffrement utilisé](rsa_times.png)
+![Comparaison des temps d'éxécution suivant l'algorithme de déchiffrement utilisé](docs/rsa_times.png)
 
 Suite au test de notre code, on voit que mpz_powm est plus rapide d'environ 30% qu'un square and multiply classique, et que notre
 algorithme de déchiffrement est environ 4 fois plus lent que mpz_powm et un peu plus de 2 fois plus lent que sq&mul. Ceci est cohérent avec

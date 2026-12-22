@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("results.csv", skipinitialspace=True)
+df = pd.read_csv("docs/results.csv", skipinitialspace=True)
 
 plt.figure(figsize=(8,5))
 plt.plot(df["keybits"], df["mpz_powm_ms"], marker='o', label="mpz_powm")
@@ -17,5 +17,5 @@ plt.title("RSA exponentiations: timing comparison")
 plt.grid(True, linestyle='--', alpha=0.5)
 plt.legend()
 plt.tight_layout()
-plt.savefig("rsa_times.png", dpi=300)
+plt.savefig("docs/rsa_times.png", dpi=300)
 plt.show()

@@ -3,6 +3,9 @@ Attention : on utilise GMP pour les opérations sur grands entiers, qui n'est pa
 Chaque fonction prend en entrée 4 mpz_t : result, m, d et n 
 calcule m^d mod n et met le résultat dans result */
 
+#ifndef EXP_H
+#define EXP_H
+
 #include "gmp.h"
 
 
@@ -45,7 +48,4 @@ right-to-left counterpart of the Montgomery ladder.
 without detection of faults attacks */
 void Joye_ladder(mpz_t result, const mpz_t m, const mpz_t d, const mpz_t n);
 
-
-
-/* tests for modular exp methods */
-int test_exp();
+#endif
